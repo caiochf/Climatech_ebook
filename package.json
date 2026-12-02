@@ -1,0 +1,10 @@
+{
+  "name": "climate-founders-study-guide",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A dependency-free static ebook generated from modular Markdown chapters.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
