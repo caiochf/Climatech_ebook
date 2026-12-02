@@ -198,6 +198,7 @@ function pageShell({ chapter, body, prefix, isHome = false, cards = "" }) {
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="theme-color" content="#063d3b">
   <title>${escapeHtml(title)}</title>
+  <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${prefix}assets/styles.css">
 </head>
 <body data-page="${isHome ? "home" : "chapter"}" data-search-root="${prefix}">
