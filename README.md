@@ -1,6 +1,8 @@
 # Climate Founders Fieldbook
 
-A modular English-language ebook derived from the presentations in `../Classes/`.
+A self-contained, modular English-language ebook derived from the Climate
+Founders Track presentations. This directory can be used as the root of its own
+GitHub repository; no file outside it is required to build or publish the site.
 
 ## Build locally
 
@@ -26,7 +28,33 @@ Navigation, previous/next links, chapter cards, the table of contents and search
 
 ## GitHub Pages
 
-The repository workflow in `.github/workflows/ebook-pages.yml` builds this folder and deploys `ebook/dist`. In the GitHub repository settings, choose **GitHub Actions** as the Pages source, then run the workflow or push to the default branch.
+Create a dedicated GitHub repository using this directory as its root:
+
+```bash
+cd ebook
+git init
+git add .
+git commit -m "Add Climate Founders Fieldbook"
+git branch -M main
+git remote add origin https://github.com/YOUR_USER/climate-founders-fieldbook.git
+git push -u origin main
+```
+
+Then open **Settings → Pages → Build and deployment** in that repository and
+select **GitHub Actions** as the source. The workflow in
+`.github/workflows/pages.yml` builds `dist/`, checks internal links and deploys
+the result. It also runs automatically after changes to the content, assets,
+scripts or package configuration.
+
+The expected project URL is:
+
+```text
+https://YOUR_USER.github.io/climate-founders-fieldbook/
+```
+
+If this directory is committed only as a subdirectory of a larger repository,
+GitHub will not discover its nested workflow. For independent publication,
+make `ebook/` the repository root as shown above.
 
 ## Content conventions
 
@@ -36,4 +64,5 @@ The repository workflow in `.github/workflows/ebook-pages.yml` builds this folde
 - External links open in a new tab; local links stay in the ebook.
 - Keep claims labelled as expected, estimated or measured, and date any time-sensitive statistic.
 
-The `dist/` output is intentionally committed so the ebook can also be opened or hosted without the build tool.
+The `dist/` output is intentionally included so the ebook can also be opened or
+hosted without the build tool.
